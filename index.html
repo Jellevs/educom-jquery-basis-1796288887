@@ -7,14 +7,37 @@
       $(document).ready( function() {
 
          /// code lives here
-            $("#btn").click(function() {
-              $(".window").fadeToggle()
+            $(".star").click( function() {
+              const value = $(this).attr('data-value')
+              console.log(`Value: ${ value }`)
+
+              $(".star").removeClass('red')
+
+              $.ajax({
+                url: "https://api.dev-master.ninja/js/rating",
+                method: "POST",
+                data: { rating: value },
+                success: function(result) { 
+
+                  $('.star').each((index, star) => {
+                    const itemValue = $(star).attr('data-value')
+                    if (itemValue <= result.result) {
+                      $(star).addClass("red")
+                    }
+                  });
+                }
+              })
             })
       });    
     </script>
   </head>
   <body>
-     <div id="btn" class="button">Button</div>
-     <div class="window">This is the window</div>
+     
+    <span class="star" data-value="1">*</span>
+    <span class="star" data-value="2">*</span>
+    <span class="star" data-value="3">*</span>     
+    <span class="star" data-value="4">*</span>      
+    <span class="star" data-value="5">*</span>
+
   </body>
 </html>
